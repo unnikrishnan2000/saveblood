@@ -1,0 +1,620 @@
+{
+	"info": {
+		"_postman_id": "f5fcd489-4a94-4f01-be1e-d4c7b80c3b88",
+		"name": "Smart Blood Inventory API",
+		"description": "API documentation and requests for the Smart Blood Inventory management system.",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+	},
+	"item": [
+		{
+			"name": "Authentication",
+			"item": [
+				{
+					"name": "User Registration",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Accept",
+								"value": "application/json",
+								"type": "text"
+							},
+							{
+								"key": "Content-Type",
+								"value": "application/json",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"name\": \"John Doe\",\n  \"email\": \"john.doe@example.com\",\n  \"password\": \"securepassword123\",\n  \"role\": \"staff\"\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/registration",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"registration"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "User Login",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Accept",
+								"value": "application/json",
+								"type": "text"
+							},
+							{
+								"key": "Content-Type",
+								"value": "application/json",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"email\": \"john.doe@example.com\",\n  \"password\": \"securepassword123\",\n  \"role\": \"staff\"\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/login",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"login"
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "Blood Banks",
+			"item": [
+				{
+					"name": "Create Blood Bank",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Accept",
+								"value": "application/json",
+								"type": "text"
+							},
+							{
+								"key": "Content-Type",
+								"value": "application/json",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"name\": \"City Central Blood Bank\",\n  \"location\": \"Building A, Ground Floor\",\n  \"contact_number\": \"+1-555-0100\"\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/blood-banks",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"blood-banks"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "List Blood Banks",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Accept",
+								"value": "application/json",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/api/blood-banks",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"blood-banks"
+							],
+							"query": [
+								{
+									"key": "critical",
+									"value": "1",
+									"description": "Optional filter for banks with critical refrigerators",
+									"disabled": true
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Get Blood Bank Details",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Accept",
+								"value": "application/json",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/api/blood-banks/1",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"blood-banks",
+								"1"
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "Refrigerators",
+			"item": [
+				{
+					"name": "Create Refrigerator",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Accept",
+								"value": "application/json",
+								"type": "text"
+							},
+							{
+								"key": "Content-Type",
+								"value": "application/json",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"blood_bank_id\": 1,\n  \"name\": \"Main Refrigerator 1\",\n  \"code\": \"REF-MAIN-01\",\n  \"min_safe_temp\": 2,\n  \"max_safe_temp\": 6\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/refrigerators",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"refrigerators"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "List Refrigerators",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Accept",
+								"value": "application/json",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/api/refrigerators",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"refrigerators"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Get Refrigerator Analytics",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Accept",
+								"value": "application/json",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/api/refrigerators/1/analytics?start_date=2026-07-04 00:00:00&end_date=2026-07-05 23:59:59",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"refrigerators",
+								"1",
+								"analytics"
+							],
+							"query": [
+								{
+									"key": "start_date",
+									"value": "2026-07-04 00:00:00"
+								},
+								{
+									"key": "end_date",
+									"value": "2026-07-05 23:59:59"
+								}
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "Temperature Logs",
+			"item": [
+				{
+					"name": "Create Temperature Log",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Accept",
+								"value": "application/json",
+								"type": "text"
+							},
+							{
+								"key": "Content-Type",
+								"value": "application/json",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"refrigerator_id\": 1,\n  \"temperature\": 4.5\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/temperature-logs",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"temperature-logs"
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "Blood Bags",
+			"item": [
+				{
+					"name": "Create Blood Bag",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Accept",
+								"value": "application/json",
+								"type": "text"
+							},
+							{
+								"key": "Content-Type",
+								"value": "application/json",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"refrigerator_id\": 1,\n  \"bag_number\": \"BAG-99881-A\",\n  \"blood_group\": \"o-\",\n  \"donor_name\": \"Sarah Connor\",\n  \"collection_date\": \"2026-07-01\",\n  \"expiry_date\": \"2026-08-12\",\n  \"quantity_ml\": 450,\n  \"status\": \"available\"\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/blood-bags",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"blood-bags"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "List Blood Bags",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Accept",
+								"value": "application/json",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/api/blood-bags?page=1",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"blood-bags"
+							],
+							"query": [
+								{
+									"key": "page",
+									"value": "1"
+								},
+								{
+									"key": "status",
+									"value": "available",
+									"disabled": true
+								},
+								{
+									"key": "blood_group",
+									"value": "O-",
+									"disabled": true
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Get Blood Bag",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Accept",
+								"value": "application/json",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/api/blood-bags/1",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"blood-bags",
+								"1"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Update Blood Bag",
+					"request": {
+						"method": "PUT",
+						"header": [
+							{
+								"key": "Accept",
+								"value": "application/json",
+								"type": "text"
+							},
+							{
+								"key": "Content-Type",
+								"value": "application/json",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"status\": \"reserved\"\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/blood-bags/1",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"blood-bags",
+								"1"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Delete Blood Bag",
+					"request": {
+						"method": "DELETE",
+						"header": [
+							{
+								"key": "Accept",
+								"value": "application/json",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/api/blood-bags/1",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"blood-bags",
+								"1"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Get Expiring Soon Bags",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Accept",
+								"value": "application/json",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/api/blood-bags/expiring-soon",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"blood-bags",
+								"expiring-soon"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Get Expired Bags",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Accept",
+								"value": "application/json",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/api/blood-bags/expired",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"blood-bags",
+								"expired"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Get Near Risk Inventory Percentage",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Accept",
+								"value": "application/json",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/api/blood-bags/near-risk-percentage",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"blood-bags",
+								"near-risk-percentage"
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "Dashboard",
+			"item": [
+				{
+					"name": "Get Dashboard Analytics",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Accept",
+								"value": "application/json",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/api/dashboard",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"dashboard"
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		}
+	],
+	"auth": {
+		"type": "bearer",
+		"bearer": [
+			{
+				"key": "token",
+				"value": "{{auth_token}}",
+				"type": "string"
+			}
+		]
+	},
+	"event": [
+		{
+			"listen": "prerequest",
+			"script": {
+				"type": "text/javascript",
+				"exec": [
+					""
+				]
+			}
+		},
+		{
+			"listen": "test",
+			"script": {
+				"type": "text/javascript",
+				"exec": [
+					""
+				]
+			}
+		}
+	],
+	"variable": [
+		{
+			"key": "base_url",
+			"value": "http://192.168.29.215:8000",
+			"type": "string"
+		},
+		{
+			"key": "auth_token",
+			"value": "your_api_token_here",
+			"type": "string"
+		}
+	]
+}
